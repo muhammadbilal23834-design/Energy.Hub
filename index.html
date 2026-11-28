@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VoltCompare USA — Electricity &amp; Energy Rate Comparison</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-alt: #eef3f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #dbe3ee;
+      --primary: #0b5fff;
+      --primary-hover: #0849c7;
+      --primary-soft: #e8f0ff;
+      --green: #0f766e;
+      --green-soft: #e6f4f1;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --max-width: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header & Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--green));
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .compare-pill-btn {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #bfd5ff;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .compare-pill-btn:hover {
+      background: #d7e6ff;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 44px 0 28px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--green-soft);
+      color: var(--green);
+      font-weight: 600;
+      font-size: 0.82rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+    }
+
+    .hero p.lead {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 58ch;
+      margin-bottom: 22px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .stat-value {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    /* Search & Usage Card */
+    .search-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .search-card h2 {
+      font-size: 1.1rem;
+      margin-bottom: 14px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .field input[type="text"],
+    .field select {
+      width: 100%;
+      height: 42px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .field input[type="text"]:focus,
+    .field select:focus {
+      outline: 2px solid rgba(11, 95, 255, 0.25);
+      border-color: var(--primary);
+    }
+
+    .slider-box {
+      background: var(--surface-alt);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+    }
+
+    .slider-header span:first-child {
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .slider-readout {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.95rem;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .slider-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      height: 44px;
+      border: none;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .status-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    /* Controls Bar */
+    .section {
+      padding: 20px 0 48px;
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 20px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .chip-btn.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    .right-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sort-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .sort-wrap select {
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    /* Plans Grid */
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .plan-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .plan-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+
+    .plan-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .provider-name {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .plan-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .tag-fixed {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .tag-green {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .tag-variable {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .price-block {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      padding: 12px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .est-monthly {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .est-monthly span {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .unit-rate {
+      margin-left: auto;
+      text-align: right;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .unit-rate strong {
+      display: block;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .plan-specs {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 12px;
+      font-size: 0.85rem;
+    }
+
+    .plan-specs li {
+      color: var(--muted);
+    }
+
+    .plan-specs strong {
+      color: var(--text);
+      display: block;
+      font-size: 0.88rem;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-outline {
+      flex: 1;
+      height: 38px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-alt);
+    }
+
+    .btn-outline.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    /* Modal / Comparison Drawer */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 860px;
+      max-height: 88vh;
+      overflow: auto;
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    .compare-table th,
+    .compare-table td {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .compare-table th {
+      background: var(--surface-alt);
+      font-weight: 700;
+    }
+
+    /* Info / Disclaimer */
+    .info-box {
+      margin-top: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .info-box strong {
+      color: var(--text);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0;
+      color: var(--muted);
+      font-size: 0.85rem;
+      background: var(--surface);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .plans-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+
+      .form-row,
+      .hero-stats,
+      .plans-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark">⚡</span>
+        <span>VoltCompare USA</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#compare">Compare Plans</a>
+        <a href="#how-it-works">How Rates Work</a>
+        <a href="#disclaimer">Rate Notice</a>
+      </nav>
+      <button type="button" class="compare-pill-btn" id="openCompareBtn">
+        Compare (<span id="compareCount">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">🇺🇸 U.S. Deregulated &amp; Utility Rate Estimator</span>
+          <h1>Compare electricity plans by real monthly usage.</h1>
+          <p class="lead">
+            Enter your ZIP code, adjust your typical monthly kilowatt-hours (kWh), and compare fixed-rate, renewable, and variable plans side by side before locking in a contract.
+          </p>
+          <div class="hero-stats">
+            <div class="stat-card">
+              <div class="stat-label">Lowest Est. Rate</div>
+              <div class="stat-value" id="lowestRateStat">11.4¢/kWh</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Est. Monthly Low</div>
+              <div class="stat-value" id="lowestBillStat">$114</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Plans Shown</div>
+              <div class="stat-value" id="planCountStat">6</div>
+            </div>
+          </div>
+        </div>
+
+        <form class="search-card" id="rateForm">
+          <h2>Estimate Your Monthly Bill</h2>
+          <div class="form-row">
+            <div class="field">
+              <label for="zipInput">ZIP Code</label>
+              <input type="text" id="zipInput" value="77002" maxlength="5" pattern="\d{5}" aria-label="5-digit US ZIP code" />
+            </div>
+            <div class="field">
+              <label for="marketSelect">Region / Utility Zone</label>
+              <select id="marketSelect">
+                <option value="TX-ERCOT">Texas (ERCOT — Houston / Dallas)</option>
+                <option value="PA-PJM">Pennsylvania (PJM — PECO / PPL)</option>
+                <option value="OH-AEP">Ohio (AEP Ohio / Duke)</option>
+                <option value="IL-COMED">Illinois (ComEd — Northern IL)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="slider-box">
+            <div class="slider-header">
+              <span>Monthly Usage</span>
+              <span class="slider-readout" id="usageReadout">1,000 kWh / mo</span>
+            </div>
+            <input type="range" id="usageSlider" min="300" max="2500" step="50" value="1000" />
+            <div class="slider-ticks">
+              <span>300 kWh (Apt)</span>
+              <span>1,000 kWh (Avg)</span>
+              <span>2,500 kWh (Large)</span>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary">Update Rate Estimates</button>
+          <p class="status-note" id="statusNote">Showing illustrative rates for 77002 (Texas ERCOT) at 1,000 kWh/month.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" id="compare">
+      <div class="container">
+        <div class="controls-bar">
+          <div class="filter-group" role="group" aria-label="Filter by plan type">
+            <button type="button" class="chip-btn active" data-filter="all">All Plans</button>
+            <button type="button" class="chip-btn" data-filter="fixed">Fixed Rate</button>
+            <button type="button" class="chip-btn" data-filter="green">100% Renewable</button>
+            <button type="button" class="chip-btn" data-filter="variable">Variable</button>
+          </div>
+
+          <div class="right-controls">
+            <div class="sort-wrap">
+              <label for="sortSelect">Sort by:</label>
+              <select id="sortSelect">
+                <option value="monthly-asc">Lowest Monthly Bill</option>
+                <option value="rate-asc">Lowest ¢/kWh Rate</option>
+                <option value="term-asc">Shortest Contract</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="plans-grid" id="plansGrid"></div>
+
+        <div class="info-box" id="how-it-works">
+          <p><strong>How monthly estimates work:</strong> Estimated monthly cost equals <code>(usage kWh × energy rate + monthly base charge) × region multiplier</code>. Always verify the Electricity Facts Label (EFL) or Price to Compare (PTC) on your utility or retail energy provider's official tariff sheet before enrolling.</p>
+        </div>
+
+        <div class="info-box" id="disclaimer">
+          <p><strong>Illustrative Sample Data Notice:</strong> The rates, providers, and contract terms displayed in this demo are sample figures created for interface demonstration and do not constitute a live tariff quote or binding offer.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="compareModal" role="dialog" aria-modal="true" aria-labelledby="compareModalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="compareModalTitle">Side-by-Side Plan Comparison</h2>
+        <button type="button" class="close-btn" id="closeCompareBtn" aria-label="Close comparison modal">✕</button>
+      </div>
+      <div id="compareContent"></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>VoltCompare USA — Residential Energy Rate Comparison Template</span>
+      <span>Built with HTML, CSS &amp; Vanilla JavaScript</span>
+    </div>
+  </footer>
+
+  <script>
+    const REGION_MULTIPLIERS = {
+      "TX-ERCOT": { name: "Texas (ERCOT)", factor: 1.0 },
+      "PA-PJM": { name: "Pennsylvania (PJM)", factor: 1.06 },
+      "OH-AEP": { name: "Ohio (AEP Ohio)", factor: 0.97 },
+      "IL-COMED": { name: "Illinois (ComEd)", factor: 1.03 }
+    };
+
+    const PLANS = [
+      {
+        id: "p1",
+        provider: "LoneStar Grid Co.",
+        name: "SteadySaver 12 Fixed",
+        type: "fixed",
+        typeLabel: "Fixed Rate",
+        baseRateCents: 11.4,
+        monthlyBaseFee: 4.95,
+        termMonths: 12,
+        renewablePct: 25,
+        earlyTermFee: "$150"
+      },
+      {
+        id: "p2",
+        provider: "SunBreeze Power",
+        name: "PureWind & Solar 24",
+        type: "green",
+        typeLabel: "100% Renewable",
+        baseRateCents: 12.1,
+        monthlyBaseFee: 0,
+        termMonths: 24,
+        renewablePct: 100,
+        earlyTermFee: "$200"
+      },
+      {
+        id: "p3",
+        provider: "Heartland Energy",
+        name: "FlexMonth Market",
+        type: "variable",
+        typeLabel: "Variable",
+        baseRateCents: 11.8,
+        monthlyBaseFee: 9.95,
+        termMonths: 1,
+        renewablePct: 30,
+        earlyTermFee: "None"
+      },
+      {
+        id: "p4",
+        provider: "ClearSky Retail",
+        name: "SimpleHome 18",
+        type: "fixed",
+        typeLabel: "Fixed Rate",
+        baseRateCents: 12.6,
+        monthlyBaseFee: 0,
+        termMonths: 18,
+        renewablePct: 40,
+        earlyTermFee: "$175"
+      },
+      {
+        id: "p5",
+        provider: "PrairieGreen Electric",
+        name: "EcoChoice 12",
+        type: "green",
+        typeLabel: "100% Renewable",
+        baseRateCents: 12.9,
+        monthlyBaseFee: 4.5,
+        termMonths: 12,
+        renewablePct: 100,
+        earlyTermFee: "$150"
+      },
+      {
+        id: "p6",
+        provider: "MetroWatt Supply",
+        name: "NoCommitment Pass",
+        type: "variable",
+        typeLabel: "Variable",
+        baseRateCents: 13.4,
+        monthlyBaseFee: 5.0,
+        termMonths: 1,
+        renewablePct: 20,
+        earlyTermFee: "None"
+      }
+    ];
+
+    const state = {
+      zip: "77002",
+      region: "TX-ERCOT",
+      usageKwh: 1000,
+      filter: "all",
+      sort: "monthly-asc",
+      selectedIds: new Set(["p1", "p2"])
+    };
+
+    const zipInput = document.getElementById("zipInput");
+    const marketSelect = document.getElementById("marketSelect");
+    const usageSlider = document.getElementById("usageSlider");
+    const usageReadout = document.getElementById("usageReadout");
+    const rateForm = document.getElementById("rateForm");
+    const statusNote = document.getElementById("statusNote");
+    const plansGrid = document.getElementById("plansGrid");
+    const sortSelect = document.getElementById("sortSelect");
+    const compareCount = document.getElementById("compareCount");
+    const compareModal = document.getElementById("compareModal");
+    const compareContent = document.getElementById("compareContent");
+    const openCompareBtn = document.getElementById("openCompareBtn");
+    const closeCompareBtn = document.getElementById("closeCompareBtn");
+    const lowestRateStat = document.getElementById("lowestRateStat");
+    const lowestBillStat = document.getElementById("lowestBillStat");
+    const planCountStat = document.getElementById("planCountStat");
+
+    function computePlanMetrics(plan) {
+      const mult = REGION_MULTIPLIERS[state.region].factor;
+      const effectiveRateCents = plan.baseRateCents * mult + (plan.monthlyBaseFee * 100) / state.usageKwh;
+      const monthlyCost = (state.usageKwh * plan.baseRateCents * mult) / 100 + plan.monthlyBaseFee;
+      return {
+        ...plan,
+        effectiveRateCents,
+        monthlyCost,
+        annualCost: monthlyCost * 12
+      };
+    }
+
+    function getFilteredAndSortedPlans() {
+      const filtered = PLANS
+        .filter((plan) => state.filter === "all" || plan.type === state.filter)
+        .map(computePlanMetrics);
+
+      filtered.sort((a, b) => {
+        if (state.sort === "monthly-asc") return a.monthlyCost - b.monthlyCost;
+        if (state.sort === "rate-asc") return a.effectiveRateCents - b.effectiveRateCents;
+        if (state.sort === "term-asc") return a.termMonths - b.termMonths;
+        return 0;
+      });
+
+      return filtered;
+    }
+
+    function renderStats(plans) {
+      planCountStat.textContent = String(plans.length);
+      if (!plans.length) {
+        lowestRateStat.textContent = "—";
+        lowestBillStat.textContent = "—";
+        return;
+      }
+      const minRate = Math.min(...plans.map((p) => p.effectiveRateCents));
+      const minBill = Math.min(...plans.map((p) => p.monthlyCost));
+      lowestRateStat.textContent = `${minRate.toFixed(1)}¢/kWh`;
+      lowestBillStat.textContent = `$${Math.round(minBill)}`;
+    }
+
+    function renderPlans() {
+      const plans = getFilteredAndSortedPlans();
+      renderStats(plans);
+      compareCount.textContent = String(state.selectedIds.size);
+
+      usageReadout.textContent = `${state.usageKwh.toLocaleString()} kWh / mo`;
+      statusNote.textContent = `Showing illustrative rates for ${state.zip} (${REGION_MULTIPLIERS[state.region].name}) at ${state.usageKwh.toLocaleString()} kWh/month.`;
+
+      if (!plans.length) {
+        plansGrid.innerHTML = `<div class="info-box"><p>No plans match the active filter.</p></div>`;
+        return;
+      }
+
+      plansGrid.innerHTML = plans
+        .map((plan) => {
+          const isSelected = state.selectedIds.has(plan.id);
+          const tagClass =
+            plan.type === "green"
+              ? "tag-green"
+              : plan.type === "variable"
+              ? "tag-variable"
+              : "tag-fixed";
+          const termText = plan.termMonths === 1 ? "Monthly" : `${plan.termMonths} Months`;
+
+          return `
+            <article class="plan-card">
+              <div>
+                <div class="plan-top">
+                  <div>
+                    <div class="provider-name">${plan.provider}</div>
+                    <h3 class="plan-title">${plan.name}</h3>
+                  </div>
+                  <span class="tag ${tagClass}">${plan.typeLabel}</span>
+                </div>
+
+                <div class="price-block">
+                  <div class="est-monthly">$${plan.monthlyCost.toFixed(0)}<span>/mo</span></div>
+                  <div class="unit-rate">
+                    <strong>${plan.effectiveRateCents.toFixed(1)}¢ / kWh</strong>
+                    <span>Est. $${Math.round(plan.annualCost).toLocaleString()}/yr</span>
+                  </div>
+                </div>
+
+                <ul class="plan-specs">
+                  <li><strong>${termText}</strong>Contract Term</li>
+                  <li><strong>${plan.renewablePct}%</strong>Clean Energy</li>
+                  <li><strong>$${plan.monthlyBaseFee.toFixed(2)}</strong>Base Charge</li>
+                  <li><strong>${plan.earlyTermFee}</strong>Early Exit Fee</li>
+                </ul>
+              </div>
+
+              <div class="card-actions">
+                <button
+                  type="button"
+                  class="btn-outline ${isSelected ? "selected" : ""}"
+                  data-toggle-compare="${plan.id}"
+                >
+                  ${isSelected ? "✓ In Compare" : "+ Compare"}
+                </button>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    function renderCompareModal() {
+      const selectedPlans = PLANS
+        .filter((p) => state.selectedIds.has(p.id))
+        .map(computePlanMetrics);
+
+      if (!selectedPlans.length) {
+        compareContent.innerHTML = `<p>Select at least one plan using <strong>+ Compare</strong> to view a side-by-side table.</p>`;
+        return;
+      }
+
+      const headers = selectedPlans
+        .map((p) => `<th>${p.provider}<br><span style="font-weight:500;color:#475569">${p.name}</span></th>`)
+        .join("");
+
+      const rows = [
+        ["Plan Type", ...selectedPlans.map((p) => p.typeLabel)],
+        ["Est. Monthly Bill", ...selectedPlans.map((p) => `<strong>$${p.monthlyCost.toFixed(2)}</strong>`)],
+        ["Est. Annual Bill", ...selectedPlans.map((p) => `$${Math.round(p.annualCost).toLocaleString()}`)],
+        ["Effective Rate", ...selectedPlans.map((p) => `${p.effectiveRateCents.toFixed(1)}¢ / kWh`)],
+        ["Contract Term", ...selectedPlans.map((p) => (p.termMonths === 1 ? "Monthly" : `${p.termMonths} months`))],
+        ["Renewable Share", ...selectedPlans.map((p) => `${p.renewablePct}%`)],
+        ["Monthly Base Fee", ...selectedPlans.map((p) => `$${p.monthlyBaseFee.toFixed(2)}`)],
+        ["Early Termination Fee", ...selectedPlans.map((p) => p.earlyTermFee)]
+      ];
+
+      compareContent.innerHTML = `
+        <div style="overflow-x:auto;">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Feature</th>
+                ${headers}
+              </tr>
+            </thead>
+            <tbody>
+              ${rows
+                .map(
+                  (cells) => `
+                    <tr>
+                      ${cells.map((cell, idx) => (idx === 0 ? `<td><strong>${cell}</strong></td>` : `<td>${cell}</td>`)).join("")}
+                    </tr>
+                  `
+                )
+                .join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    usageSlider.addEventListener("input", (e) => {
+      state.usageKwh = Number(e.target.value);
+      renderPlans();
+    });
+
+    rateForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const cleanedZip = zipInput.value.trim();
+      if (/^\d{5}$/.test(cleanedZip)) {
+        state.zip = cleanedZip;
+      }
+      state.region = marketSelect.value;
+      renderPlans();
+    });
+
+    document.querySelectorAll(".chip-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".chip-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.filter = btn.dataset.filter;
+        renderPlans();
+      });
+    });
+
+    sortSelect.addEventListener("change", (e) => {
+      state.sort = e.target.value;
+      renderPlans();
+    });
+
+    plansGrid.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-toggle-compare]");
+      if (!btn) return;
+      const id = btn.dataset.toggleCompare;
+      if (state.selectedIds.has(id)) {
+        state.selectedIds.delete(id);
+      } else {
+        if (state.selectedIds.size >= 4) {
+          alert("You can compare up to 4 plans at once.");
+          return;
+        }
+        state.selectedIds.add(id);
+      }
+      renderPlans();
+    });
+
+    openCompareBtn.addEventListener("click", () => {
+      renderCompareModal();
+      compareModal.classList.add("open");
+    });
+
+    closeCompareBtn.addEventListener("click", () => {
+      compareModal.classList.remove("open");
+    });
+
+    compareModal.addEventListener("click", (e) => {
+      if (e.target === compareModal) {
+        compareModal.classList.remove("open");
+      }
+    });
+
+    renderPlans();
+  </script>
+</body>
+</html>
